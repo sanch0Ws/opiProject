@@ -48,63 +48,16 @@ void drawBackground()
         }
     }
 }
-static void drawCloudRow(int x0, int x1, int y)
+
+void drawForeground()
 {
-    for (int x = x0; x <= x1; x++)
-    {
-        if (x >= 0 && x < W)
-        {
-            setPixel(x, y, CLOUD);
-        }
-    }
-}
-void drawBackground()
-{
-    clearScreen(SKY);
-
-    static int frame = 0;
-    static int leftCloudX = 7;
-    static int rightCloudX = 32;
-
-    frame++;
-
-    // Левое облака двигается чуть быстрее
-    if (frame % 7 == 0)
-    {
-        leftCloudX++;
-
-        // Ширина левого облака 7 пикселей
-        if (leftCloudX >= W)
-        {
-            leftCloudX = -7;
-        }
-    }
-
-    // Правое облака двигается медленнее
-    if (frame % 11 == 0)
-    {
-        rightCloudX++;
-
-        // Ширина правого облака 8 пикселей
-        if (rightCloudX >= W)
-        {
-            rightCloudX = -8;
-        }
-    }
-
-    // Левое облако
-    drawCloudRow(leftCloudX, leftCloudX + 6, 4);
-    drawCloudRow(leftCloudX + 1, leftCloudX + 5, 3);
-
-    // Правое облако
-    drawCloudRow(rightCloudX, rightCloudX + 7, 6);
-    drawCloudRow(rightCloudX + 2, rightCloudX + 5, 5);
-
     for (int x = 0; x < W; x++)
     {
-        for (int y = H - grassBack[x]; y < H; y++)
+        for (int y = H - grassFront[x]; y < H - 2; y++)
         {
-            setPixel(x, y, GRASS_BACK);
+            setPixel(x, y, GRASS_FRONT);
         }
+        setPixel(x, H - 2, DIRT);
+        setPixel(x, H - 1, DIRT);
     }
 }
