@@ -82,7 +82,7 @@ int getConsoleCols()
     CONSOLE_SCREEN_BUFFER_INFO info;
     if (GetConsoleScreenBufferInfo(hOut, &info))
     {
-        return info.srWindow.Right - info.srWindow.Left;
+        return info.srWindow.Right - info.srWindow.Left + 1;
     }
     return 80;
 #else
@@ -168,3 +168,4 @@ void readInput(InputState &input)
     }
 #endif
 }
+``
