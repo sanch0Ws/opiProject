@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Макар — Логика игры, ввод и сайт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>PIXEL DUCK HUNT</h1>
+    <p>Отчёт участника проекта | Макар</p>
+</header>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="kirill.html">Кирилл</a>
+    <a href="sanya.html">Саня</a>
+    <a href="makar.html" class="active">Макар</a>
+    <a href="arhip.html">Архип</a>
+    <a href="danik.html">Даник</a>
+</nav>
+
+<main>
+    <a href="index.html" class="back-link">← На главную</a>
+    <h2>Макар — Логика игры, работа с консолью и сайт-отчёт</h2>
+
+    <h3>Что сделал в проекте</h3>
+    <ul>
+        <li>Настроил кроссплатформенную работу консоли для Windows (<code>windows.h</code>) и Linux/macOS (<code>termios</code>, <code>fcntl</code>).</li>
+        <li>Реализовал скрытие курсора, неблокирующее чтение ввода, задержку кадров (<code>waitMs</code>) и восстановление терминала при выходе.</li>
+        <li>Настроил считывание координат мыши с пересчётом под вертикальные полублоки (<code>* 2</code>), обработку ЛКМ, ПКМ и клавиши <code>Q</code>.</li>
+        <li>Отвечал за игровую логику и сверстал этот многостраничный сайт-отчёт на HTML и CSS.</li>
+    </ul>
+
+    <h3>Кроссплатформенный цикл управления консолью (console.cpp)</h3>
+    <pre><code>void waitMs(int ms)
+{
+#ifdef _WIN32
+    Sleep(ms);
+#else
+    usleep(ms * 1000);
+#endif
+}</code></pre>
+
+    <h3>Итог для защиты</h3>
+    <p>Игра корректно принимает ввод с мыши и клавиатуры, не зависает в ожидании клавиш и аккуратно возвращает консоль в исходное состояние после выхода.</p>
+</main>
+
+<footer>
+    © 2026 | Pixel Duck Hunt | Основы программной инженерии
+</footer>
+
+</body>
+</html>

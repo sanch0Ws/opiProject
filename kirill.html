@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кирилл — Scrum-мастер и архитектура</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>PIXEL DUCK HUNT</h1>
+    <p>Отчёт участника проекта | Кирилл</p>
+</header>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="kirill.html" class="active">Кирилл</a>
+    <a href="sanya.html">Саня</a>
+    <a href="makar.html">Макар</a>
+    <a href="arhip.html">Архип</a>
+    <a href="danik.html">Даник</a>
+</nav>
+
+<main>
+    <a href="index.html" class="back-link">← На главную</a>
+    <h2>Кирилл — Scrum-мастер и сборка модулей</h2>
+
+    <h3>Что сделал в проекте</h3>
+    <ul>
+        <li>Организовал работу команды, распределение задач по этапам и контроль сроков.</li>
+        <li>Собрал жизненный цикл приложения в <code>main.cpp</code>: инициализация консоли, запуск игры, корректное завершение.</li>
+        <li>Описал интерфейс игрового модуля в заголовочном файле <code>game.h</code> (<code>initGame()</code>, <code>runGame()</code>).</li>
+        <li>Участвовал в проработке буферизированного вывода кадров в консоль через ANSI TrueColor.</li>
+    </ul>
+
+    <h3>Точка входа (main.cpp)</h3>
+    <pre><code>#include "console.h"
+#include "game.h"
+
+int main()
+{
+    initConsole();
+    initGame();
+    runGame();
+    closeConsole();
+    return 0;
+}</code></pre>
+
+    <h3>Интерфейс игрового модуля (game.h)</h3>
+    <pre><code>#ifndef GAME_H
+#define GAME_H
+
+// Модуль игры: состояние, игровой цикл и подсчёт очков
+void initGame();
+void runGame();
+
+#endif</code></pre>
+
+    <h3>Итог для защиты</h3>
+    <p>Жизненный цикл приложения разделён на чёткие фазы запуска, выполнения и очистки, а команда работала согласованно по единому плану.</p>
+</main>
+
+<footer>
+    © 2026 | Pixel Duck Hunt | Основы программной инженерии
+</footer>
+
+</body>
+</html>

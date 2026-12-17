@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Duck Hunt — Отчёт по проекту</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>PIXEL DUCK HUNT</h1>
+    <p>Отчёт по разработке проекта | Основы программной инженерии | Группа 8 ПИ</p>
+</header>
+
+<nav>
+    <a href="index.html" class="active">Главная</a>
+    <a href="kirill.html">Кирилл</a>
+    <a href="sanya.html">Саня</a>
+    <a href="makar.html">Макар</a>
+    <a href="arhip.html">Архип</a>
+    <a href="danik.html">Даник</a>
+</nav>
+
+<main>
+    <h2>О проекте</h2>
+    <p>
+        <strong>Pixel Duck Hunt</strong> — консольная пиксельная аркадная игра на C++, вдохновлённая классической Duck Hunt.
+        На экране вылетает утка, а задача игрока — навести прицел мышкой и сбить цель до того, как она улетит за верхнюю границу поля.
+    </p>
+
+    <div class="info-box">
+        <p><strong>Архитектура проекта:</strong> Код разделён на независимые модули (<code>console</code>, <code>screen</code>, <code>world</code>, <code>duck</code>, <code>game</code> и <code>main.cpp</code>), что упрощает командную разработку, тестирование и сопровождение.</p>
+    </div>
+
+    <ul>
+        <li><strong>Язык и подход:</strong> C++, модульная структура, буферизированный вывод через ANSI TrueColor и полублоки <code>▄</code>.</li>
+        <li><strong>Управление:</strong> Мышь — прицел, ЛКМ — выстрел, ПКМ или <code>Q</code> — выход.</li>
+        <li><strong>Состав команды:</strong> 5 участников (Кирилл, Саня, Макар, Архип, Даник).</li>
+    </ul>
+
+    <h2>Вклад участников команды</h2>
+    <div class="team-grid">
+        <div class="card">
+            <div>
+                <h3>Кирилл</h3>
+                <span class="role">Scrum-мастер и архитектура запуска</span>
+                <p>Планирование задач, координация команды, точка входа <code>main.cpp</code>, интерфейс <code>game.h</code> и участие в рендере.</p>
+            </div>
+            <a href="kirill.html" class="btn">Страница Кирилла →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Саня</h3>
+                <span class="role">Дизайнер, мир игры и документация</span>
+                <p>Константы и палитра в <code>screen.h</code>, генерация травы и фона в <code>world.cpp</code>, оформление отчёта в Word.</p>
+            </div>
+            <a href="sanya.html" class="btn">Страница Сани →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Макар</h3>
+                <span class="role">Логика игры, ввод и сайт-отчёт</span>
+                <p>Кроссплатформенная работа с консолью и мышью (<code>console.cpp</code>), логика игры и создание этого сайта.</p>
+            </div>
+            <a href="makar.html" class="btn">Страница Макара →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Архип</h3>
+                <span class="role">Движение цели и интерфейс ввода</span>
+                <p>Физика полёта и падения утки, анимация крыльев и хитбокс в <code>duck.cpp</code>, структура ввода в <code>console.h</code>.</p>
+            </div>
+            <a href="arhip.html" class="btn">Страница Архипа →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Даник</h3>
+                <span class="role">Графический буфер и рендер кадра</span>
+                <p>Интерфейс утки (<code>duck.h</code>), кадровый буфер <code>screenBuf</code>, RGB-палитра и быстрый вывод в <code>screen.cpp</code>.</p>
+            </div>
+            <a href="danik.html" class="btn">Страница Даника →</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    © 2026 | Команда Pixel Duck Hunt | Дисциплина: Основы программной инженерии
+</footer>
+
+</body>
+</html>

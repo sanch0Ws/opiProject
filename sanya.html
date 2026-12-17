@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Саня — Дизайнер, мир игры и документация</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>PIXEL DUCK HUNT</h1>
+    <p>Отчёт участника проекта | Саня</p>
+</header>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="kirill.html">Кирилл</a>
+    <a href="sanya.html" class="active">Саня</a>
+    <a href="makar.html">Макар</a>
+    <a href="arhip.html">Архип</a>
+    <a href="danik.html">Даник</a>
+</nav>
+
+<main>
+    <a href="index.html" class="back-link">← На главную</a>
+    <h2>Саня — Дизайнер, мир игры и документация</h2>
+
+    <h3>Что сделал в проекте</h3>
+    <ul>
+        <li>Определил размеры игрового поля (<code>W = 48</code>, <code>H = 30</code>) и перечень цветов <code>enum Color</code> в <code>screen.h</code>.</li>
+        <li>Реализовал генерацию двух слоёв травы (<code>grassBack</code> и <code>grassFront</code>) в <code>world.cpp</code> с защитой от выхода за границы высоты.</li>
+        <li>Написал отрисовку фона (небо, облака, задняя трава) и переднего плана (передняя трава и полоса земли <code>DIRT</code>).</li>
+        <li>Подготовил и оформил документацию проекта в Microsoft Word.</li>
+    </ul>
+
+    <h3>Генерация травы и слои сцены (world.cpp)</h3>
+    <pre><code>void drawBackground()
+{
+    clearScreen(SKY);
+
+    for (int x = 7; x &lt;= 13; x++) setPixel(x, 4, CLOUD);
+    for (int x = 8; x &lt;= 12; x++) setPixel(x, 3, CLOUD);
+    for (int x = 32; x &lt;= 39; x++) setPixel(x, 6, CLOUD);
+    for (int x = 34; x &lt;= 37; x++) setPixel(x, 5, CLOUD);
+
+    for (int x = 0; x &lt; W; x++)
+    {
+        for (int y = H - grassBack[x]; y &lt; H; y++)
+        {
+            setPixel(x, y, GRASS_BACK);
+        }
+    }
+}</code></pre>
+
+    <h3>Итог для защиты</h3>
+    <p>Создан узнаваемый пиксельный пейзаж в стиле ретро-аркады и собрана текстовая документация по проекту в формате Word.</p>
+</main>
+
+<footer>
+    © 2026 | Pixel Duck Hunt | Основы программной инженерии
+</footer>
+
+</body>
+</html>

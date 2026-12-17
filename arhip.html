@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Архип — Движение цели и ввод</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>PIXEL DUCK HUNT</h1>
+    <p>Отчёт участника проекта | Архип</p>
+</header>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="kirill.html">Кирилл</a>
+    <a href="sanya.html">Саня</a>
+    <a href="makar.html">Макар</a>
+    <a href="arhip.html" class="active">Архип</a>
+    <a href="danik.html">Даник</a>
+</nav>
+
+<main>
+    <a href="index.html" class="back-link">← На главную</a>
+    <h2>Архип — Движение утки и структура ввода</h2>
+
+    <h3>Что сделал в проекте</h3>
+    <ul>
+        <li>Описал структуру состояния ввода <code>InputState</code> и функции консольного интерфейса в <code>console.h</code>.</li>
+        <li>Реализовал появление утки (<code>spawnDuck</code>) со случайным направлением полёта и начальной скоростью.</li>
+        <li>Написал обновление координат (<code>updateDuck</code>): отскок от боковых границ, изменение вертикальной скорости, учёт улетевших уток (<code>misses</code>) и падение после попадания.</li>
+        <li>Сделал отрисовку спрайта утки с анимацией крыльев (<code>drawDuck</code>) и проверку попадания курсора по хитбоксу (<code>hitDuck</code>).</li>
+    </ul>
+
+    <h3>Проверка попадания и перевод в падение (duck.cpp)</h3>
+    <pre><code>bool hitDuck(Duck &amp;duck, int mouseX, int mouseY)
+{
+    if (duck.falling) return false;
+
+    if (std::abs(mouseX - (int)duck.x) &lt;= 3 &amp;&amp; std::abs(mouseY - (int)duck.y) &lt;= 2)
+    {
+        duck.falling = true;
+        duck.vx = 0;
+        duck.vy = 0.7f;
+        return true;
+    }
+    return false;
+}</code></pre>
+
+    <h3>Итог для защиты</h3>
+    <p>Цель ведёт себя динамично: летает по полю, реагирует на границы экрана, а при точном выстреле переходит в реалистичное падение.</p>
+</main>
+
+<footer>
+    © 2026 | Pixel Duck Hunt | Основы программной инженерии
+</footer>
+
+</body>
+</html>

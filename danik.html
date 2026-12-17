@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Даник — Графический буфер и рендер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>PIXEL DUCK HUNT</h1>
+    <p>Отчёт участника проекта | Даник</p>
+</header>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="kirill.html">Кирилл</a>
+    <a href="sanya.html">Саня</a>
+    <a href="makar.html">Макар</a>
+    <a href="arhip.html">Архип</a>
+    <a href="danik.html" class="active">Даник</a>
+</nav>
+
+<main>
+    <a href="index.html" class="back-link">← На главную</a>
+    <h2>Даник — Графический буфер и рендер экрана</h2>
+
+    <h3>Что сделал в проекте</h3>
+    <ul>
+        <li>Описал структуру <code>Duck</code> и функции модуля утки в заголовочном файле <code>duck.h</code>.</li>
+        <li>Создал пиксельный буфер <code>screenBuf[H][W]</code> и текстовый буфер <code>outBuf[65536]</code> в <code>screen.cpp</code>.</li>
+        <li>Реализовал перевод констант цветов в ANSI TrueColor RGB и отрисовку двух вертикальных пикселей в одном символе <code>▄</code>.</li>
+        <li>Оптимизировал вывод: меняет цвет только при отличии от предыдущего пикселя и выводит весь кадр одним вызовом <code>std::fwrite</code> без мерцания.</li>
+    </ul>
+
+    <h3>Цветовая палитра из кода (screen.cpp)</h3>
+    <div class="palette">
+        <div class="swatch" style="background: rgb(60,188,252);">SKY</div>
+        <div class="swatch" style="background: rgb(252,252,252);">CLOUD</div>
+        <div class="swatch" style="background: rgb(0,148,0); color:#fff; text-shadow:none;">GRASS_BACK</div>
+        <div class="swatch" style="background: rgb(128,208,16);">GRASS_FRONT</div>
+        <div class="swatch" style="background: rgb(172,124,0); color:#fff; text-shadow:none;">DIRT</div>
+        <div class="swatch" style="background: rgb(168,16,0); color:#fff; text-shadow:none;">DUCK_BODY</div>
+        <div class="swatch" style="background: rgb(0,168,68); color:#fff; text-shadow:none;">DUCK_HEAD</div>
+        <div class="swatch" style="background: rgb(252,152,56);">DUCK_BEAK</div>
+        <div class="swatch" style="background: rgb(255,40,40); color:#fff; text-shadow:none;">CROSSHAIR</div>
+        <div class="swatch" style="background: rgb(255,255,255);">FLASH</div>
+    </div>
+
+    <h3>Вывод кадра одним буфером (screen.cpp)</h3>
+    <pre><code>void renderFrame(int score, int misses)
+{
+    outPos = 0;
+    outPos += std::sprintf(outBuf + outPos, "\033[H");
+
+    for (int y = 0; y &lt; H; y += 2)
+    {
+        int lastTop = -1;
+        int lastBot = -1;
+        for (int x = 0; x &lt; W; x++)
+        {
+            int top = screenBuf[y][x];
+            int bot = screenBuf[y + 1][x];
+
+            if (top != lastTop) { addColorToBuf(top, true);  lastTop = top; }
+            if (bot != lastBot) { addColorToBuf(bot, false); lastBot = bot; }
+            outPos += std::sprintf(outBuf + outPos, "\xe2\x96\x84"); // ▄
+        }
+        outPos += std::sprintf(outBuf + outPos, "\033[0m\n");
+    }
+
+    outPos += std::sprintf(outBuf + outPos, "\033[0mСБИТО: %d | УЛЕТЕЛО: %d\n", score, misses);
+    outPos += std::sprintf(outBuf + outPos, "[Мышь] - Прицел | [ЛКМ] - Выстрел | [ПКМ / Q] - Выход");
+
+    std::fwrite(outBuf, 1, outPos, stdout);
+    std::fflush(stdout);
+}</code></pre>
+
+    <h3>Итог для защиты</h3>
+    <p>Благодаря двойной буферизации и минимизации управляющих последовательностей консоль обновляется плавно и быстро.</p>
+</main>
+
+<footer>
+    © 2026 | Pixel Duck Hunt | Основы программной инженерии
+</footer>
+
+</body>
+</html>
