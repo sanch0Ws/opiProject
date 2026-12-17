@@ -31,9 +31,9 @@ static const int COLORS[][3] = {
  { 128, 208, 16 }, // GRASS_FRONT
  { 172, 124, 0 }, // DIRT
  { 168, 16, 0 }, // DUCK_BODY
- { 0, 160, 68 }, // DUCK_HEAD
+ { 0, 168, 68 }, // DUCK_HEAD
  { 252, 152, 56 }, // DUCK_BEAK
- { 255, 60, 40 }, // CROSSHAIR
+ { 255, 40, 40 }, // CROSSHAIR
  { 255, 255, 255 } // FLASH
 };
 
