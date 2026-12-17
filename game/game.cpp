@@ -18,7 +18,7 @@ InputState input;
 
 void drawCrosshair()
 {
-    for (int d = -2; d < 2; d++)
+    for (int d = -2; d <= 2; d++)
     {
         if (d == 0) continue;
         setPixel(input.mouseX + d, input.mouseY, CROSSHAIR);
@@ -29,7 +29,7 @@ void drawCrosshair()
 void handleClick()
 {
     if (!input.leftClick) return;
-    flashFrames = 2;
+    flashFrames = 1;
     if (hitDuck(duck, input.mouseX, input.mouseY)) score++;
 }
 
@@ -43,8 +43,8 @@ void drawGame()
     else
     {
         drawBackground();
-        drawForeground();
         drawDuck(duck);
+        drawForeground();
     }
     drawCrosshair();
 }
@@ -56,7 +56,7 @@ void initGame()
     initWorld();
     spawnDuck(duck);
 
-    input.mouseX = W / 2 + 1;
+    input.mouseX = W / 2;
     input.mouseY = H / 2;
     input.leftClick = false;
     input.quit = false;
@@ -80,6 +80,6 @@ void runGame()
         drawGame();
         renderFrame(score, misses);
 
-        waitMs(34);
+        waitMs(35);
     }
 }
