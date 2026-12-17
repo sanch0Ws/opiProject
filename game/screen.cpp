@@ -79,7 +79,7 @@ void renderFrame(int score, int misses)
 
 	for (int oy = 0; oy < outH; oy += 2)
 	{
-		int srcTop = oy * H / (outH + 1);
+		int srcTop = oy * H / outH;
 		int srcBot = (oy + 1) * H / outH;
 		if (srcTop >= H) srcTop = H - 1;
 		if (srcBot >= H) srcBot = H - 1;
