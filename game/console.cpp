@@ -160,7 +160,7 @@ void readInput(InputState &input)
         char type;
         if (std::sscanf(&buf[i + 3], "%d;%d;%d%c%n", &btn, &x, &y, &type, &len) == 4)
         {
-            setMouse(input, x, y);
+            setMouse(input, x - 1, y - 1);
             if (btn == 0 && type == 'M') input.leftClick = true;
             if (btn == 2 && type == 'M') input.quit = true;
             i += 2 + len;
