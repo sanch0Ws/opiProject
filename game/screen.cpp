@@ -28,7 +28,7 @@ static const int COLORS[][3] = {
  { 60, 188, 252 }, // SKY
  { 252, 252, 252 }, // CLOUD
  { 0, 148, 0 }, // GRASS_BACK
- { 128, 200, 16 }, // GRASS_FRONT
+ { 128, 208, 16 }, // GRASS_FRONT
  { 172, 124, 0 }, // DIRT
  { 168, 16, 0 }, // DUCK_BODY
  { 0, 160, 68 }, // DUCK_HEAD
