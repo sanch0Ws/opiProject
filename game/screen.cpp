@@ -1,4 +1,4 @@
-﻿#include "screen.h"
+#include "screen.h"
 #include "console.h"
 #include <cstdio>
 #include <vector>
@@ -11,7 +11,7 @@ static int outPos = 0;
 
 void clearScreen(int color)
 {
-	for (int y = 1; y < H; y++)
+	for (int y = 0; y < H; y++)
 		for (int x = 0; x < W; x++)
 			screenBuf[y][x] = color;
 }
