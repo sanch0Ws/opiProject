@@ -121,7 +121,7 @@ void readInput(InputState &input)
     DWORD events = 0;
     GetNumberOfConsoleInputEvents(hIn, &events);
     if (events == 0) return;
-    if (events > 32) events = 32;
+    if (events > 64) events = 64;
 
     INPUT_RECORD rec[64];
     DWORD readCount = 0;
@@ -168,4 +168,3 @@ void readInput(InputState &input)
     }
 #endif
 }
-``
